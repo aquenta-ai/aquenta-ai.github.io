@@ -241,10 +241,11 @@
       <p>Ground operations run on voice. Pushbacks, start-ups, taxi clearances and line-ups are spoken, heard and then keyed in by hand, late or not at all. Verbasignal sits beside your existing radio and turret systems, ours or anyone else's, listens to every channel, and emits a clean, canonical event stream your operational systems can consume directly.</p>
       <ul class="features">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Canonical events, not transcripts.</b> Typed movement milestones with callsign, stand, position, timing, confidence and full provenance, published against a versioned schema.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Placed on the right flight.</b> Every call is matched to the live flight board by callsign, tail, stand, or the aircraft named the turn before. Around 95% of approvals land on the right flight, and anything it cannot place is refused, not guessed.</span></li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Episodic and semantic memory.</b> Built around a memory of what your site has heard and confirmed (every operator correction becomes an episode) and what it knows (airline aliases, stands, taxiways). It gets sharper with every shift.</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>AI interprets, rules authorise.</b> A deterministic state machine is the final authority. A model can never write operational state on its own.</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Emit early, revise honestly.</b> Events go out fast as provisional, then settle. Unclear calls are delivered as unresolved, never silently dropped or guessed.</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Built for real radio.</b> Push-to-talk gating, cross-position de-duplication and defences against silence hallucinations, before a single word is transcribed.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>AI interprets, rules authorise.</b> A model may pick a flight from a checked list, but a deterministic verifier must confirm it and a state machine is the final authority. A model never writes operational state.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Emit early, revise honestly.</b> Each record goes out at once and is re-sent under the same ID when the board shows the off-block. Calls said after a flight was due are held back, and unclear calls are delivered as unresolved, never silently dropped or guessed.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Built for real radio.</b> A fresh voice detector for every recording, redundant feeds transcribed once, a second copy read only when the first heard an event it could not place, and defences against silence hallucinations.</span></li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Speaks back, in your passengers' languages.</b> Events become announcements written and voiced on-prem, with every flight, gate and belt number checked before anything is played.</span></li>
       </ul>
     </div>
@@ -262,6 +263,38 @@
             <div id="vsEvents"></div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ob reveal" id="obConsole">
+      <div class="va-head">
+        <div class="eyebrow">Observe</div>
+        <h3>Every departure, <span>lane by lane</span>, as it is heard.</h3>
+        <p>The same events drive a live operations console. Each departure moves through the pushback and start-up lanes as its calls are heard, ages against thresholds operations sets, and is flagged when it waits too long, runs past its scheduled off-block or is missing from the flight board. The analytics update with every call.</p>
+      </div>
+      <div class="demo ob-demo" aria-label="Animated example: departure event lanes with fictional flights">
+        <div class="demo-bar"><span>Verbasignal · Observe · Departure event lanes</span><span class="ob-clock"><span class="ob-mode">Replay 30×</span><b id="obClock">07:42:00</b></span></div>
+        <div class="ob-tiles" id="obTiles"></div>
+        <div class="ob-lanes" id="obLanes"></div>
+        <div class="ob-foot">
+          <div class="ob-chart">
+            <div class="vs-label">Departures by hour <span class="ob-keys"><i class="k-dom"></i>Domestic <i class="k-int"></i>International</span></div>
+            <div class="ob-bars" id="obBars"></div>
+          </div>
+          <div class="ob-ex">
+            <div class="vs-label">Exceptions and source health <span class="ob-health">Voice <b>✓ live</b> · Board <b>✓ live</b></span></div>
+            <ul id="obEx"></ul>
+          </div>
+        </div>
+        <div class="ob-note">Fictional flights and figures. Demonstration thresholds.</div>
+      </div>
+      <div class="modes">
+        <div class="mode"><span class="va-n">1</span><b>Observe</b><p>Departure lanes, waits at P50 and P95, departures against their scheduled off-block, and the health of every voice source.</p></div>
+        <div class="mode"><span class="va-n">2</span><b>Ask</b><p>Questions in plain language, answered from read-only tools. Every figure is checked against the record, every flight opens its timeline and evidence, and it never guesses a cause.</p></div>
+        <div class="mode"><span class="va-n">3</span><b>Act</b><p>A reported incident is checked against cameras and duty contacts, verified by a person, drafted in two languages, and sent by SMS, email, ticket or PA only once approved. Every step is audited.</p></div>
+        <div class="mode"><span class="va-n">4</span><b>Replay</b><p>Any past day at up to 240× speed, showing only what was known at that moment. Every morning, a quality report on coverage, accuracy and outages lands in the team's inbox.</p></div>
       </div>
     </div>
   </div>
@@ -412,10 +445,11 @@
         <p>Installed beside the airport's existing turret and voice-recorder estate, reading ground-control radio across every position, around the clock.</p>
         <ul class="spec">
           <li><span>Corpus</span><b>3 weeks of continuous ground radio, 300k+ transmissions after de-duplication</b></li>
-          <li><span>Capture</span><b>Live turret RTP and per-transmission recorder audio, normalised in one ingest path</b></li>
-          <li><span>Pre-ASR filtering</span><b>~23% of audio gated as non-speech, ~42% removed as cross-position duplicates</b></li>
-          <li><span>Events</span><b>ICAO-aligned movement milestones, resolved against the live flight board</b></li>
-          <li><span>Delivery</span><b>Versioned JSON contract, idempotent, replay-stable event IDs</b></li>
+          <li><span>Capture</span><b>Live turret RTP and recorder audio, redundant feeds transcribed once</b></li>
+          <li><span>Coverage</span><b>84 to 92% of departure requests and approvals captured, measured on an unseen day</b></li>
+          <li><span>Placement</span><b>~95% of pushback and start-up approvals on the right flight</b></li>
+          <li><span>Delivery</span><b>Sent at once, re-sent under the same ID at off-block, ~35 s median from voice to record</b></li>
+          <li><span>Reporting</span><b>A quality report every morning: coverage, accuracy, outages and refusals</b></li>
           <li><span>Deployment</span><b>Air-gapped GPU appliance, offline-signed licence, no transcript text in logs</b></li>
         </ul>
       </article>

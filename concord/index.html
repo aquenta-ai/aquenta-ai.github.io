@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Concord turret platform | Aquenta</title>
-  <meta name="description" content="A software turret for trading floors, airport operations and security command. Many organisations on one platform, with encrypted audio and push to talk.">
+  <meta name="description" content="A software turret for trading floors, airport operations and security command. Several organisations on one platform, with encrypted audio and push to talk.">
   <link rel="canonical" href="https://aquenta.ai/concord/">
-  <meta name="theme-color" content="#00176c">
+  <meta name="theme-color" content="#b9c9ba">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aquenta">
   <meta property="og:title" content="Concord turret platform | Aquenta">
-  <meta property="og:description" content="A software turret for trading floors, airport operations and security command. Many organisations on one platform, with encrypted audio and push to talk.">
+  <meta property="og:description" content="A software turret for trading floors, airport operations and security command. Several organisations on one platform, with encrypted audio and push to talk.">
   <meta property="og:url" content="https://aquenta.ai/concord/">
   <meta property="og:image" content="https://aquenta.ai/assets/img/og/concord.jpg">
   <meta property="og:image:width" content="1200">
@@ -18,13 +18,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
-  <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/b612.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/demos.css">
   <script>
     document.documentElement.classList.add("js");
-    try { const t = localStorage.getItem("aq-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/concord.js"></script>
@@ -32,179 +30,83 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="127" height="27"></a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="/concord/" aria-current="page">Concord</a>
-      <a href="/verbasignal/">Verbasignal</a>
-      <a href="/skyweave/">Skyweave</a>
-      <a href="/interpres/">Interpres</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
-      </button>
-      <a class="btn btn-lamp" href="/?about=concord#contact">Talk to us</a>
-    </nav>
-  </div>
-</header>
+<header class="nav" id="nav"><div class="nav-inner">
+  <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-navy.webp" alt="Aquenta" width="131" height="28"></a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="/concord/" aria-current="page">Concord</a>
+    <a href="/verbasignal/">Verbasignal</a>
+    <a href="/skyweave/">Skyweave</a>
+    <a href="/interpres/">Interpres</a>
+    <a class="cap" href="/?about=concord#contact">Talk to us</a>
+  </nav>
+</div></header>
 
 <main id="main">
 
-<section class="product-hero">
-  <div class="wrap">
-    <div class="ph-copy">
-      <p class="pname">Concord</p>
-      <h1>One turret platform for every room that cannot go quiet</h1>
-      <div class="ph-side">
-        <p class="lede">Turrets grew up on trading floors. The same needs turn up wherever people coordinate by voice under pressure: instant lines, open channels, push to talk, and a record of what was said.</p>
-        <div class="actions"><a class="btn btn-lamp" href="/?about=concord#contact">Ask for a Concord demo</a></div>
-      </div>
-    </div>
-    <div class="story" id="story">
-      <div class="story-tabs" role="group" aria-label="Choose a story">
-        <button type="button" aria-pressed="true" data-track="turret"><b>At the desk</b><span>What an operator sees</span></button>
-        <button type="button" aria-pressed="false" data-track="admin"><b>Behind the desk</b><span>How each company is run</span></button>
-      </div>
-      <div class="story-stage">
-        <button class="story-shot" id="storyOpen" aria-label="View this screen full size">
-          <img id="storyImg" src="/assets/img/concord/screen-turret-01-one-platform-sign-in-1200.webp" srcset="/assets/img/concord/screen-turret-01-one-platform-sign-in-640.webp 640w, /assets/img/concord/screen-turret-01-one-platform-sign-in-1200.webp 1200w, /assets/img/concord/screen-turret-01-one-platform-sign-in-2288.webp 2288w" sizes="(max-width: 1240px) 94vw, 1198px" width="1200" height="760" alt="Concord turret sign-in screen listing three organisations on one server">
-        </button>
-        <button class="story-nav prev" id="storyPrev" aria-label="Previous screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button class="story-nav next" id="storyNext" aria-label="Next screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-      <div class="story-caption" aria-live="polite">
-        <span class="story-n" id="storyN">1 of 5, one platform</span>
-        <h2 id="storyTitle">Every organisation, one turret system</h2>
-        <p id="storyText">The sign-in screen lists all three companies. One Concord server hosts them all, and each signs in to its own space with its own people, lines, branding and rules.</p>
-      </div>
-      <ol class="story-rail" id="storyRail" aria-label="Screens in this story"></ol>
-    </div>
-    <p class="desk-note">Real Concord software on our demo platform. Aquenta Capital, Northgate International Airport and Hillcrest Estate are demonstration companies, with invented people and numbers.</p>
-  </div>
-  <dialog class="lightbox" id="lightbox" aria-label="Full-size screen">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <img id="lightboxImg" alt="">
-  </dialog>
+<section class="open">
+  <h1>One turret for every kind of control room</h1>
+  <div><p class="say">Trading floors had turrets first. Airport operations and security command need the same things: instant lines, open channels, push to talk, and a record of what was said. Concord gives each of them its own console on a shared platform.</p><a class="cap" href="/?about=concord#contact">Ask to see Concord</a></div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="head"><h2>The console each room works with</h2></div>
-    <div class="rooms">
-      <div class="room"><h3>Trading floors</h3><p>Line keys, two handsets and speaker channels. Private wires to counterparties, squawk and hoot channels, and every call line marked for recording.</p><button class="linkish" type="button" data-goto="turret:1">Show this console</button></div>
-      <div class="room"><h3>Airports and transport</h3><p>One-touch ringdowns to fire, security, medical and the apron. A crisis bridge one press from SOS, and push to talk with the floor decided by the server.</p><button class="linkish" type="button" data-goto="turret:2">Show this console</button></div>
-      <div class="room"><h3>Security and command</h3><p>Lockdown broadcast to every post, ringdowns to gates and the helipad, and direct lines to outside agencies.</p><button class="linkish" type="button" data-goto="turret:3">Show this console</button></div>
+<div class="life" tabindex="0" role="region" aria-label="Concord console at full size, scrolls sideways on small screens"><img src="/assets/img/concord/screen-turret-05-cross-company-call-2288.webp" width="2288" height="1448" fetchpriority="high" alt="Airport operations console. An incoming call from Hillcrest Estate security is ringing, beside lines to the fire station, medical centre and apron."></div>
+<p class="life-note">Concord on our demo platform, at about the size it appears on the desk. Hillcrest Estate is calling Northgate International Airport. Both are invented, and the call was real.</p>
+
+<section aria-label="What works today"><div class="stage">
+  <div><h2 class="st go">Works today</h2><ul><li>Hoots, squawks, ringdowns, intercom and conferences</li><li>Push to talk, with the floor decided by the server</li><li>Hold, park, transfer and hand-off</li><li>Several organisations on one platform, with calls between them</li><li>Encrypted audio, and SIP desk phones on the same lines</li><li>Consoles for trading and for operations rooms</li></ul></div>
+  <div><h2 class="st wait">In test</h2><ul><li>Compliance recording, with an optional second recorder at a disaster-recovery site. In acceptance testing with our recording partner</li></ul></div>
+  <div><h2 class="st ">Planned</h2><ul><li>SIP trunks, for the public network and outside counterparties</li><li>A replicated control plane, so there is no single point of failure</li><li>A gateway to real radio networks</li><li>Android and iPad consoles</li><li>Physical key panels, hook switches and lamps</li></ul></div>
+</div></section>
+
+<section class="unit" id="tour">
+  <h2 class="label">Look around</h2>
+  <div class="tour" id="story">
+    <button class="shot" id="storyOpen" type="button" aria-label="View this screen full size"><img id="storyImg" src="/assets/img/concord/screen-turret-02-trading-floor-aquenta-capital-1200.webp" srcset="/assets/img/concord/screen-turret-02-trading-floor-aquenta-capital-640.webp 640w, /assets/img/concord/screen-turret-02-trading-floor-aquenta-capital-1200.webp 1200w, /assets/img/concord/screen-turret-02-trading-floor-aquenta-capital-2288.webp 2288w" sizes="(max-width: 700px) 900px, (max-width: 980px) 94vw, 68vw" width="1200" height="760" loading="lazy" alt="Trading floor console with private wire keys, two handsets and squawk channels"></button>
+    <div class="tour-side">
+      <div class="tour-tabs" role="group" aria-label="Choose a set of screens"><button type="button" aria-pressed="true" data-track="turret">At the desk</button><button type="button" aria-pressed="false" data-track="admin">Administration</button></div>
+      <ol class="tour-list" id="storyRail" aria-label="Screens"></ol>
     </div>
+    <div class="tour-cap" aria-live="polite"><h3 id="storyTitle">A trading floor, the way traders work</h3><p id="storyText">Private-wire keys, two handsets, and squawk channels on speakers with talk and volume for each.</p><span class="fine" id="storyN">1 of 5</span></div>
   </div>
+  <p class="fine" style="margin-top:14px">Real Concord software with invented companies, people and numbers.</p>
+  <dialog class="lightbox" id="lightbox" aria-label="Screen at full size"><button class="cap" id="lightboxClose" type="button">Close</button><img id="lightboxImg" alt=""></dialog>
 </section>
 
-<section class="tint">
-  <div class="wrap split">
-    <div class="head">
-      <h2>Many organisations, no crossed wires</h2>
-      <p>One deployment hosts them side by side. Each is a world of its own until it chooses otherwise.</p>
-    </div>
-    <ul class="rules">
-          <li><b>Separate by default</b> Every company has its own users, lines, numbers, layouts and audit trail. Its administrators never see another company's people.</li>
-          <li><b>Its own identity</b> Name, logo, colours, console type, ringers and national call tones are set per company. Even the admin console wears the company's colours.</li>
-          <li><b>Consent on both sides</b> Two companies can find and call each other only when both allow it. Untick one box and the link is gone.</li>
-          <li><b>One numbering plan</b> Every company keeps its short internal numbers. Across the platform, 88 plus the company code plus the number reaches any desk that allows it.</li>
-          <li><b>One operator view</b> A separate platform console, behind two-factor sign-in, adds companies, assigns numbers and watches capacity and health across the deployment.</li>
-        </ul>
-  </div>
+<section class="unit">
+  <h2 class="label">Sharing one platform</h2>
+  <dl class="cols">
+    <div><dt>Separate from the start</dt><dd>Each company has its own users, lines, numbers, layouts and audit trail. Its administrators never see another company's people.</dd></div>
+    <div><dt>Its own look and sound</dt><dd>Name, logo, colours, console type, ringers and national call tones are set per company, down to the admin console.</dd></div>
+    <div><dt>Both sides must agree</dt><dd>Two companies can find and call each other only when each has allowed it. Untick one box and the link is gone.</dd></div>
+    <div><dt>Short numbers stay short</dt><dd>Everyone keeps their internal numbers. To reach another company, dial 88, its code, then the number.</dd></div>
+    <div><dt>One place to run it all</dt><dd>A separate platform console, behind two-factor sign-in, adds companies, assigns numbers and watches capacity.</dd></div>
+    <div><dt>Recording says what it is doing</dt><dd>The turret shows REC OK, DEGRADED or NOT RECORDING. The last is a banner the operator can't dismiss.</dd></div>
+  </dl>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="head"><h2>What one media node carries</h2></div>
-    <div class="figures">
-      <div class="fig"><b>~3,000</b><span>active audio streams at once</span></div>
-      <div class="fig"><b>2,000</b><span>listeners on one hoot, with an 8.2 ms tick at p99</span></div>
-      <div class="fig"><b>1,000</b><span>two-party G.711 calls at once</span></div>
-      <div class="fig"><b>0.07 µs</b><span>added to each packet by SRTP encryption</span></div>
-    </div>
-    <p class="fine" style="margin-top:32px">Measured in our lab on one 12-core machine (Apple M4 Pro) that was also generating the load. 3,100 streams across 100 hoots used about 3.4 cores, under half the mixer's limit. For more capacity, conferences span nodes, and nodes start and stop as load moves.</p>
-  </div>
-</section>
-
-<section class="tint">
-  <div class="wrap">
-    <div class="head"><h2>How it is built</h2></div>
-    <div class="specs">
-      <article><h3>Rust where audio lives. C++ where people touch it</h3><p>Signalling, media and the console run in separate planes. Audio never waits on a garbage collector.</p>
-        <ul class="spec">
-          <li><span>Turret console</span><b>C++20 and Qt 6, touch first. Linux, Raspberry Pi kiosk and macOS</b></li>
-          <li><span>Media node</span><b>Rust real-time mixer, SRTP, Opus, G.722 and G.711, one encode per conference</b></li>
-          <li><span>SIP gateway</span><b>Rust, UDP, TCP and TLS. Desk phones join the same lines and hoots</b></li>
-          <li><span>Control plane</span><b>Python and FastAPI: tenants, entitlements, floor control, routing, licensing</b></li>
-          <li><span>Tests</span><b>2,300+ control plane, ~300 client, 350+ Rust, plus real calls end to end</b></li>
-        </ul></article>
-      <article><h3>Encrypted by default, from sign-in to speaker</h3><p>Every session gets new keys, and every admin action lands in the company's audit log.</p>
-        <ul class="spec">
-          <li><span>Audio</span><b>SRTP with AES-GCM, checked against RFC test vectors and libsrtp</b></li>
-          <li><span>Signalling</span><b>HTTPS and secure WebSocket for turrets, SIP over TLS for phones</b></li>
-          <li><span>People</span><b>scrypt passwords, turret passcodes that lock after five tries, 2FA for operators</b></li>
-          <li><span>Secrets</span><b>Recorder keys and carrier credentials sealed at rest under a separate key</b></li>
-          <li><span>Software</span><b>Ed25519-signed releases and licences, staged rollout and rollback</b></li>
-        </ul></article>
-      <article><h3>Built to be recorded, and to say so when it isn't</h3><p>Each seat streams its lines to a compliance recorder, with an optional second one at a disaster-recovery site. Recording is set per company, and the operator always sees one of three states.</p>
-        <ul class="spec rec">
-          <li><span class="rec-chip ok">REC OK</span><b>Every recorded line on this turret is reaching the recorder</b></li>
-          <li><span class="rec-chip warn">DEGRADED</span><b>One recorder or stream has a problem, and recording continues on the rest</b></li>
-          <li><span class="rec-chip bad">NOT RECORDING</span><b>A banner the operator cannot dismiss</b></li>
-        </ul>
-        <p class="fine">The recorder integration is in acceptance testing with our recording partner.</p></article>
-      <article><h3>From box to working desk in an afternoon</h3><p>One signed installer brings up the control plane, media node and SIP gateway as self-restarting services.</p>
-        <ul class="spec">
-          <li><span>Hardware</span><b>Linux touch panels, Raspberry Pi kiosks and Mac desks run the same console</b></li>
-          <li><span>Pairing</span><b>A new turret joins its company with a six-digit code from the admin console</b></li>
-          <li><span>Scale</span><b>Add media nodes for capacity. Kubernetes manifests and autoscaling included</b></li>
-          <li><span>Licensing</span><b>By companies, users, seats, channels, phones and nodes, with live usage shown</b></li>
-        </ul></article>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split">
-    <div class="head"><h2>Planned, and not in Concord today</h2></div>
-    <ul class="rules">
-      <li>SIP trunks to carriers and counterparties</li>
-      <li>A replicated control plane, for high availability</li>
-      <li>Consoles for Android and iPad</li>
-      <li>Physical key panels, hook switches and lamps</li>
-      <li>A gateway to real radio networks</li>
-    </ul>
-  </div>
-</section>
-
-<section class="next">
-  <div class="wrap">
-    <h2>Verbasignal turns what is said on the radio into events</h2>
-    <div class="actions"><a class="btn btn-lamp" href="/verbasignal/">See Verbasignal</a><a class="btn btn-line" href="/#contact">Talk to us</a></div>
+<section class="unit">
+  <h2 class="label">Specification</h2>
+  <div class="sheets">
+    <div><h3>Capacity of one media node</h3><table class="paper"><caption class="sr">Capacity</caption><tbody><tr><th scope="row">About 3,000</th><td>active audio streams at once</td></tr><tr><th scope="row">2,000</th><td>listeners on one hoot, with an 8.2 ms tick at the 99th percentile</td></tr><tr><th scope="row">1,000</th><td>two-party G.711 calls at once</td></tr><tr><th scope="row">0.07 µs</th><td>added to each packet by SRTP encryption</td></tr></tbody></table><p class="fine" style="margin-top:12px">Lab figures from one 12-core Apple M4 Pro, which was also generating the load. Your hardware will differ.</p></div>
+    <div><h3>Security</h3><table class="paper"><caption class="sr">Security</caption><tbody><tr><th scope="row">Audio</th><td>SRTP with AES-GCM and new keys each session, checked against the RFC test vectors and libsrtp</td></tr><tr><th scope="row">Signalling</th><td>HTTPS and secure WebSocket for turrets, SIP over TLS for phones</td></tr><tr><th scope="row">People</th><td>scrypt passwords, turret passcodes that lock after five wrong tries, two-factor sign-in for platform operators</td></tr><tr><th scope="row">Secrets</th><td>Recorder keys and carrier credentials sealed at rest under a separate key</td></tr><tr><th scope="row">Software</th><td>Ed25519-signed releases, staged rollout and rollback</td></tr></tbody></table></div>
+    <div><h3>What it is made of</h3><table class="paper"><caption class="sr">Components</caption><tbody><tr><th scope="row">Turret console</th><td>C++20 and Qt 6, touch first. Runs on Linux panels, Raspberry Pi kiosks and macOS</td></tr><tr><th scope="row">Media node</th><td>Rust. Real-time mixer, SRTP, Opus, G.722 and G.711, encoding once per conference</td></tr><tr><th scope="row">SIP gateway</th><td>Rust. UDP, TCP and TLS, so desk phones join the same lines and hoots</td></tr><tr><th scope="row">Control plane</th><td>Python and FastAPI. Organisations, permissions, floor control, routing, licensing</td></tr><tr><th scope="row">Tests</th><td>2,300+ on the control plane, about 300 on the client, 350+ in Rust, and real calls end to end</td></tr></tbody></table></div>
+    <div><h3>Getting it running</h3><table class="paper"><caption class="sr">Deployment</caption><tbody><tr><th scope="row">Install</th><td>One signed installer brings up the control plane, media node and SIP gateway</td></tr><tr><th scope="row">Pairing</th><td>A new turret joins its company with a six-digit code</td></tr><tr><th scope="row">Growth</th><td>Add media nodes and conferences span them. Kubernetes manifests are included</td></tr><tr><th scope="row">Licence</th><td>By companies, users, seats, channels, phones and nodes, with current use shown</td></tr></tbody></table></div>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="113" height="24" loading="lazy"></a>
-    <nav aria-label="Footer">
-      <a href="/concord/">Concord</a>
-      <a href="/verbasignal/">Verbasignal</a>
-      <a href="/skyweave/">Skyweave</a>
-      <a href="/interpres/">Interpres</a>
-      <a href="/#evidence">Evidence</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <span>© <span id="year">2026</span> Aquenta</span>
-  </div>
+  <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-navy.webp" alt="Aquenta" width="121" height="26" loading="lazy"></a>
+  <nav aria-label="Footer">
+    <a href="/concord/">Concord</a>
+    <a href="/verbasignal/">Verbasignal</a>
+    <a href="/skyweave/">Skyweave</a>
+    <a href="/interpres/">Interpres</a>
+    <a href="/#evidence">Measurements</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <span>© <span id="year">2026</span> Aquenta</span>
 </footer>
 </body>
 </html>

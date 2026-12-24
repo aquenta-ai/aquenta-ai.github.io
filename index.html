@@ -6,7 +6,7 @@
   <title>Aquenta | For the rooms that cannot go quiet</title>
   <meta name="description" content="Aquenta builds the turret that trading floors, airports and command rooms talk on, and on-premise AI that turns what is said into a record you can check.">
   <link rel="canonical" href="https://aquenta.ai/">
-  <meta name="theme-color" content="#00176c">
+  <meta name="theme-color" content="#b9c9ba">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aquenta">
   <meta property="og:title" content="Aquenta | For the rooms that cannot go quiet">
@@ -18,12 +18,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
-  <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/b612.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script>
     document.documentElement.classList.add("js");
-    try { const t = localStorage.getItem("aq-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/desk.js"></script>
@@ -32,199 +31,121 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="127" height="27"></a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="/concord/">Concord</a>
-      <a href="/verbasignal/">Verbasignal</a>
-      <a href="/skyweave/">Skyweave</a>
-      <a href="/interpres/">Interpres</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
-      </button>
-      <a class="btn btn-lamp" href="#contact">Talk to us</a>
-    </nav>
-  </div>
-</header>
+<header class="nav" id="nav"><div class="nav-inner">
+  <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-navy.webp" alt="Aquenta" width="131" height="28"></a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="/concord/">Concord</a>
+    <a href="/verbasignal/">Verbasignal</a>
+    <a href="/skyweave/">Skyweave</a>
+    <a href="/interpres/">Interpres</a>
+    <a class="cap" href="#contact">Talk to us</a>
+  </nav>
+</div></header>
 
 <main id="main">
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <h1>For the rooms that cannot go quiet.</h1>
-      <div class="hero-side">
-        <p class="lede">Trading floors, aprons, control centres and courtrooms run on voice. Aquenta builds the desk they talk on, and on-premise AI that turns what is said into a record you can check.</p>
-        <div class="actions"><a class="btn btn-lamp" href="#contact">Book a briefing</a><a class="btn btn-line" href="#products">See the products</a></div>
-      </div>
-    </div>
-
-    <div class="desk" role="group" aria-label="Try a call in four rooms">
-      <div class="desk-keys" role="group" aria-label="Choose a room">
-        <button class="key" type="button" data-room="trading" aria-pressed="false"><b>Trading floor</b><i></i><span>Concord</span></button>
-        <button class="key" type="button" data-room="apron" aria-pressed="true"><b>Airport apron</b><i></i><span>Verbasignal</span></button>
-        <button class="key" type="button" data-room="airspace" aria-pressed="false"><b>Airspace</b><i></i><span>Skyweave</span></button>
-        <button class="key" type="button" data-room="court" aria-pressed="false"><b>Courtroom</b><i></i><span>Interpres</span></button>
-      </div>
-      <div class="pane desk-say">
-        <p class="pane-label" id="dkWho">Ground controller, stand 32</p>
-        <canvas id="dkWave" aria-hidden="true"></canvas>
-        <p class="words" id="dkWords">Northwind four one seven, pushback approved, face west.</p>
-        <div class="talk">
-          <button class="ptt" id="ptt" type="button" aria-describedby="pttHelp">Hold to talk</button>
-          <div>
-            <p id="pttHelp">Hold for the whole call, or tap to play it. Let go early and see what happens to half a sentence.</p>
-            <button class="sound" id="dkSound" type="button" aria-pressed="false">Turn sound on</button>
-          </div>
-        </div>
-      </div>
-      <div class="pane desk-got">
-        <p class="pane-label" id="dkLabel">What Verbasignal records</p>
-        <div class="got" id="dkOut" aria-live="polite">
-          <span class="state">ASSERTED</span>
-          <p class="got-title">Pushback approved</p>
-          <dl><div><dt>Flight</dt><dd>NWD417, Northwind</dd></div><div><dt>Stand</dt><dd>32</dd></div><div><dt>Confidence</dt><dd>0.94</dd></div><div><dt>Traces to</dt><dd>Ground channel, 07:42:09</dd></div></dl>
-        </div>
-      </div>
-      <ol class="trail" id="dkTrail"><li class="on">Heard</li><li class="on">Matched to the flight board</li><li class="on">Checked by rules</li><li class="on">Sent</li></ol>
-    </div>
-    <p class="desk-note">A simulation of how each product behaves. Flights, people and calls are invented, and your microphone is never used.</p>
-  </div>
-</section>
-
-<section id="products">
-  <div class="wrap">
-    <div class="head">
-      <h2>One product for each kind of room</h2>
-      <p class="lede">They work on their own, and beside the systems you already have.</p>
-    </div>
-    <article class="lead-product" id="concord">
-      <div class="pcopy">
-        <p class="pname">Concord</p>
-        <h3>The turret, for every room that runs on voice</h3>
-        <p>Private wires, hoots, ringdowns and push to talk on a touch console. Many organisations share one platform, each with its own people, lines and colours, and two of them connect only when both agree.</p>
-        <a class="more" href="/concord/">Walk through Concord</a>
-      </div>
-      <a href="/concord/" tabindex="-1" aria-hidden="true"><img class="shot" src="/assets/img/concord/screen-turret-03-airport-ops-1200.webp" srcset="/assets/img/concord/screen-turret-03-airport-ops-640.webp 640w, /assets/img/concord/screen-turret-03-airport-ops-1200.webp 1200w, /assets/img/concord/screen-turret-03-airport-ops-2288.webp 2288w" sizes="(max-width: 900px) 92vw, 690px" width="1200" height="760" loading="lazy" alt=""></a>
-    </article>
-    <div class="three">
-      <article id="verbasignal">
-        <div class="mini mini-lanes" aria-hidden="true">
-          <b>Pushback requested</b><b>Pushback approved</b>
-          <div class="mini-card"><b>SK 218 <span>48s</span></b>Stand 14<br>Heard 07:48</div>
-          <div class="mini-card"><b>NW 417 <span>20s</span></b>Stand 32<br>Heard 07:49</div>
-          <div class="mini-card late"><b>MD 805 <span>4m 10s</span></b>Stand 6<br><em>Ageing</em></div>
-          <div class="mini-card"><b>OR 391 <span>1m 32s</span></b>Stand 27<br>Heard 07:47</div>
-        </div>
-        <div class="pcopy">
-          <p class="pname">Verbasignal</p>
-          <h3>Ground radio, turned into events you can trust</h3>
-          <p>Listens to every channel, places each call on the right flight, and shows departures lane by lane as they are heard.</p>
-          <a class="more" href="/verbasignal/">See Verbasignal</a>
-        </div>
-      </article>
-      <article id="skyweave">
-        <div class="mini mini-map" aria-hidden="true"><svg viewBox="0 0 360 236" preserveAspectRatio="xMidYMid slice">
-          <path d="M0 150 L172 128 L360 156 M172 128 L156 0" fill="none" stroke="#33449a" stroke-dasharray="6 6"/>
-          <path d="M156 58 Q206 26 250 62 Q290 100 254 150 Q206 192 160 158 Q124 108 156 58Z" fill="rgba(245,165,36,.18)" stroke="#f5a524"/>
-          <g fill="#8fb0ff" stroke="#8fb0ff"><circle cx="54" cy="62" r="3.5"/><path d="M54 62l16 7"/><circle cx="98" cy="190" r="3.5"/><path d="M98 190l13-12"/><circle cx="316" cy="48" r="3.5"/><path d="M316 48l-17 4"/><circle cx="322" cy="196" r="3.5"/><path d="M322 196l-9-15"/></g>
-          <g fill="#ff7b89" stroke="#ff7b89"><circle cx="188" cy="84" r="3.5"/><path d="M188 84l17 4"/><circle cx="222" cy="122" r="3.5"/><path d="M222 122l12-13"/></g>
-          <g fill="none" stroke="#ff7b89"><circle cx="188" cy="84" r="11"/><circle cx="222" cy="122" r="11"/></g>
-          <g fill="#ffc3ca" font-family="JetBrains Mono, monospace" font-size="12"><text x="204" y="76">NWD212</text><text x="238" y="140">SKL847</text></g>
-        </svg></div>
-        <div class="pcopy">
-          <p class="pname">Skyweave</p>
-          <h3>One picture of the airspace, and you can ask it things</h3>
-          <p>Traffic, weather, notices and capacity in one read-only view, with a copilot that answers only from live data.</p>
-          <a class="more" href="/skyweave/">See Skyweave</a>
-        </div>
-      </article>
-      <article id="interpres">
-        <div class="mini mini-court"><p lang="pt">Eu vi o carro às nove e meia, não às dez.</p><p>I saw the car at <mark>half past nine</mark>, <mark>not</mark> at ten.</p></div>
-        <div class="pcopy">
-          <p class="pname">Interpres</p>
-          <h3>Testimony translated live, with the original beside it</h3>
-          <p>Transcribes first, then translates into legal register, so every line can be checked against what was said.</p>
-          <a class="more" href="/interpres/">See Interpres</a>
-        </div>
-      </article>
+<section class="front">
+  <div class="front-top">
+    <h1>For the rooms that cannot go quiet</h1>
+    <div class="front-say">
+      <p class="say">We build the desk those rooms talk on, and on-premise AI that turns what is said into a record you can check. Pick a room and hold the key. Let go early to see what each product does with half a sentence.</p>
     </div>
   </div>
-</section>
-
-<section class="tint" id="principles">
-  <div class="wrap split">
-    <div class="head">
-      <h2>Systems you can put in front of a regulator</h2>
-      <p>A missed word or a late signal has consequences in these rooms, so four rules hold across everything we build.</p>
-    </div>
-    <dl class="rules">
-      <div><dt>It runs where you are</dt><dd>On your hardware, in your data centre, with no connection to the internet if that is what you need. Audio and inference stay inside your walls.</dd></div>
-      <div><dt>Every output has a source</dt><dd>Events, alerts and translated lines carry the audio or feed they came from, the version that produced them and the checks they passed.</dd></div>
-      <div><dt>People and rules decide</dt><dd>AI interprets. Fixed rules and named people authorise. None of our systems can take control of yours.</dd></div>
-      <div><dt>It says when it doesn't know</dt><dd>An unclear call goes out marked unresolved. A turret that stops recording says so in a banner nobody can dismiss.</dd></div>
-    </dl>
+  <div role="group" aria-label="Choose a room" class="keys">
+    <button class="key" type="button" data-room="trading" aria-pressed="false"><span>Trading floor<small>Concord</small></span><i></i></button>
+    <button class="key" type="button" data-room="apron" aria-pressed="true"><span>Airport apron<small>Verbasignal</small></span><i></i></button>
+    <button class="key" type="button" data-room="airspace" aria-pressed="false"><span>Airspace<small>Skyweave</small></span><i></i></button>
+    <button class="key" type="button" data-room="court" aria-pressed="false"><span>Courtroom<small>Interpres</small></span><i></i></button>
   </div>
-</section>
-
-<section id="evidence">
-  <div class="wrap">
-    <div class="head">
-      <h2>What we've measured, and how</h2>
-      <p class="lede">A figure without its conditions isn't worth much. Here are ours, marked by where each one comes from.</p>
+  <div class="bench">
+    <div class="said">
+      <p class="who" id="dkWho">Ground controller, on the radio</p>
+      <p class="words" id="dkWords">Northwind four one seven, pushback approved, face west.</p>
     </div>
-    <table class="evidence">
-      <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">How we got it</th><th scope="col">Source</th></tr></thead>
-      <tbody>
-        <tr><td>84 to 92%</td><td>Departure requests and approvals captured, depending on the type of call</td><td>Verbasignal at a hub airport. An eight-hour window the system had not been tuned on, 279 departures.</td><td><span class="tag field">Field</span></td></tr>
-        <tr><td>About 95%</td><td>Pushback and start-up approvals placed on the right flight</td><td>Verbasignal at the same airport, over one full day in December 2026.</td><td><span class="tag field">Field</span></td></tr>
-        <tr><td>35 seconds</td><td>From spoken word to sent record</td><td>Verbasignal, median. The 95th percentile is about 70 seconds.</td><td><span class="tag field">Field</span></td></tr>
-        <tr><td>300,000+</td><td>Radio transmissions processed on site</td><td>Verbasignal. Three weeks of continuous ground radio, counted after duplicates were removed.</td><td><span class="tag field">Field</span></td></tr>
-        <tr><td>About 3,000</td><td>Live audio streams on one Concord media node</td><td>One 12-core machine that also ran the load generator. 3,100 streams across 100 hoots used about 3.4 cores.</td><td><span class="tag bench">Lab</span></td></tr>
-        <tr><td>3 seconds</td><td>From the end of a phrase to the translation on screen</td><td>Interpres, 95th percentile. This is what the system is designed to meet. We have not measured it in a court yet.</td><td><span class="tag target">Target</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="tint" id="field">
-  <div class="wrap">
-    <div class="head">
-      <h2>Where the work has been done</h2>
-      <p class="lede">We can't name these organisations. We can tell you how far each project has gone.</p>
+    <div class="out" id="dkOut">
+      <div class="fstrip"><div><small>Flight</small><b>NWD417</b></div><div><small>Stand</small><b>32</b></div><div><small>Instruction</small><b>Pushback approved</b></div><div><small>Direction</small><b>Face west</b></div></div>
+      <p class="st go">Sent. Every field traces to the audio at 07:42:09.</p>
     </div>
-    <ul class="deploys">
-      <li><span class="tag field">On site</span><h3>A major international hub airport</h3><p>Verbasignal reads ground-control radio across every position, around the clock, beside the airport's existing turrets and recorders.</p><a class="more" href="/verbasignal/#field">Details</a></li>
-      <li><span class="tag bench">Demonstrated</span><h3>A national air navigation service provider</h3><p>Skyweave shows several flight information regions in one picture, with a view for each role.</p><a class="more" href="/skyweave/#field">Details</a></li>
-      <li><span class="tag target">Designed</span><h3>A national judiciary</h3><p>Interpres is sized for dozens of courtrooms in session at once.</p><a class="more" href="/interpres/#field">Details</a></li>
-    </ul>
-  </div>
-</section>
-
-<section id="approach">
-  <div class="wrap">
-    <div class="head">
-      <h2>Measured before it ships, accountable after</h2>
-      <p class="lede">Models change every quarter. Your data, the tests and the guard rails around them last, so we build those first.</p>
+    <div class="talk">
+      <button class="ptt" id="ptt" type="button" aria-describedby="pttHelp"><span id="pttText">Hold to talk</span></button>
+      <div class="talk-help"><p id="pttHelp">Or tap once to play the whole call.</p><button class="sound" id="dkSound" type="button" aria-pressed="false">Turn sound on</button></div>
     </div>
-    <ol class="steps">
-      <li><h3>Listen to your site</h3><p>We start from your recordings, feeds and documents. Your vocabulary and edge cases shape the system from day one.</p></li>
-      <li><h3>Build the reference set</h3><p>People verify examples for every language, channel and event type. Every release is held to them.</p></li>
-      <li><h3>Gate each release</h3><p>New versions run in shadow, then on a small share of traffic. A model is swapped only when it wins on your data.</p></li>
-      <li><h3>Run it on your hardware</h3><p>Offline licensing, repeatable replay and a full audit trail. The record belongs to you.</p></li>
-    </ol>
   </div>
+  <p class="sr" id="dkSaid" role="status"></p>
+  <p class="under">Simulated. The flights, people and calls are invented, and your microphone is never used.</p>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap split">
-    <div class="head">
-      <h2>Let's hear what your operation sounds like</h2>
-      <p class="lede">Tell us about the rooms, voices and records you depend on. We'll show you what fits, and say so if nothing does.</p>
+<section class="behind" id="products" aria-label="Products">
+  <article class="big" id="concord">
+    <h2 class="label">Concord</h2>
+    <p class="say">A turret in software. Hoots, ringdowns, intercom and push to talk on a touch console, for trading floors, airport operations and security command. Several organisations can share one platform, each with its own people, lines and colours. Here a private estate is calling an airport.</p>
+    <a class="cap" href="/concord/">Open Concord</a>
+    <div class="window" role="img" aria-label="Part of a Concord console at an airport, with an incoming call from Hillcrest Estate"></div>
+  </article>
+  <article id="verbasignal">
+    <h2 class="label">Verbasignal</h2>
+    <p>Listens to airport ground radio, puts each call on the right flight, and sends your systems the event. It is running at a major hub.</p>
+    <a class="cap" href="/verbasignal/">Open Verbasignal</a>
+  </article>
+  <article id="skyweave">
+    <h2 class="label">Skyweave</h2>
+    <p>Traffic, weather, notices and capacity on one read-only chart, with a copilot that answers from the live data and shows its source.</p>
+    <a class="cap" href="/skyweave/">Open Skyweave</a>
+  </article>
+  <article id="interpres">
+    <h2 class="label">Interpres</h2>
+    <p>Transcribes and translates testimony as it is spoken, and keeps the original beside every translated line.</p>
+    <a class="cap" href="/interpres/">Open Interpres</a>
+  </article>
+</section>
+
+<section class="unit" id="field">
+  <h2 class="label">Where each product stands</h2>
+  <table class="paper">
+    <thead><tr><th scope="col">Product</th><th scope="col">Stage</th><th scope="col">What that means</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Verbasignal</th><td><p class="st go">On site</p></td><td>Reading ground-control radio around the clock at a major international hub, beside the airport's existing turrets and recorders.</td></tr>
+      <tr><th scope="row">Concord</th><td><p class="st wait">Demo platform</p></td><td>Running with three invented companies. The recorder integration is in acceptance testing with our recording partner.</td></tr>
+      <tr><th scope="row">Skyweave</th><td><p class="st wait">Demonstrated</p></td><td>Shown to a national air navigation service provider, across several flight information regions.</td></tr>
+      <tr><th scope="row">Interpres</th><td><p class="st">Designed</p></td><td>Architected for a national judiciary, with dozens of courtrooms in session at once.</td></tr>
+    </tbody>
+  </table>
+  <p class="fine" style="margin-top:14px">We can't name these organisations here. We can talk about the work under NDA.</p>
+</section>
+
+<section class="unit" id="evidence">
+  <h2 class="label">Measurements</h2>
+  <table class="paper">
+    <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">How we got it</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">84 to 92%</th><td><b>Departure requests and approvals captured, depending on the type of call</b></td><td>Verbasignal at a hub airport, over an eight-hour window it had not been tuned on. 279 departures.</td><td><p class="st go">Field</p></td></tr>
+      <tr><th scope="row">About 95%</th><td><b>Pushback and start-up approvals placed on the right flight</b></td><td>Same airport, one full day in December 2026.</td><td><p class="st go">Field</p></td></tr>
+      <tr><th scope="row">35 seconds</th><td><b>From spoken word to sent record</b></td><td>Same airport, median. The 95th percentile is about 70 seconds.</td><td><p class="st go">Field</p></td></tr>
+      <tr><th scope="row">300,000+</th><td><b>Radio transmissions processed on site</b></td><td>Same airport. Three weeks of continuous ground radio, after duplicates were removed.</td><td><p class="st go">Field</p></td></tr>
+      <tr><th scope="row">About 3,000</th><td><b>Live audio streams on one Concord media node</b></td><td>A 12-core Apple M4 Pro that was also generating the load. 3,100 streams across 100 hoots used about 3.4 cores.</td><td><p class="st wait">Lab</p></td></tr>
+      <tr><th scope="row">3 seconds</th><td><b>From the end of a phrase to its translation on screen</b></td><td>What Interpres is designed to meet, at the 95th percentile. Not yet measured in a court.</td><td><p class="st ">Target</p></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="unit" id="principles">
+  <h2 class="label">How we build</h2>
+  <dl class="cols">
+    <div><dt>On your hardware</dt><dd>Everything runs in your data centre, air-gapped if you need it. Audio and inference stay inside your walls.</dd></div>
+    <div><dt>Sources stay attached</dt><dd>An event, alert or translated line carries the audio or feed it came from, the version that produced it and the checks it passed.</dd></div>
+    <div><dt>Software advises</dt><dd>A model can propose. Fixed rules and named people decide, and nothing we make can take control of your systems.</dd></div>
+    <div><dt>Your recordings come first</dt><dd>A project starts with your own audio, feeds and documents. People verify a reference set from them, and every release is tested against it.</dd></div>
+    <div><dt>New versions earn their place</dt><dd>A new model runs in shadow, then on a small share of traffic. It replaces the old one only if it does better on your data.</dd></div>
+    <div><dt>You keep the record</dt><dd>Licensing works offline, any day can be replayed, and the audit trail belongs to you.</dd></div>
+  </dl>
+</section>
+
+<section class="unit" id="contact">
+  <h2 class="label">Talk to us</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="say">Tell us about the room: who talks, on what, and what has to be written down afterwards. If we don't have something that fits, we'll say so.</p>
       <p>We reply within two working days. Briefings can be held under NDA.</p>
     </div>
     <form class="contact-form" id="contactForm" novalidate>
@@ -249,11 +170,11 @@
           </select>
         </label>
       </div>
-      <label>Message<textarea id="cfMsg" name="message" rows="5" required maxlength="4000" placeholder="What does your operation run on, and what would you like to see?"></textarea></label>
-      <noscript><p class="small">This form needs JavaScript for its spam check.</p></noscript>
+      <label>What does your operation run on, and what would you like to see?<textarea id="cfMsg" name="message" rows="5" required maxlength="4000" placeholder=""></textarea></label>
+      <noscript><p class="fine">This form needs JavaScript for its spam check.</p></noscript>
       <div class="h-captcha" data-captcha="true"></div>
-      <button class="btn btn-lamp" type="submit">Send message</button>
-      <p class="small">Web3Forms delivers your message to us, and hCaptcha checks for spam.</p>
+      <button class="cap" type="submit">Send message</button>
+      <p class="fine">Web3Forms delivers your message to us, and hCaptcha checks for spam.</p>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -262,18 +183,16 @@
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="113" height="24" loading="lazy"></a>
-    <nav aria-label="Footer">
-      <a href="/concord/">Concord</a>
-      <a href="/verbasignal/">Verbasignal</a>
-      <a href="/skyweave/">Skyweave</a>
-      <a href="/interpres/">Interpres</a>
-      <a href="/#evidence">Evidence</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <span>© <span id="year">2026</span> Aquenta</span>
-  </div>
+  <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-navy.webp" alt="Aquenta" width="121" height="26" loading="lazy"></a>
+  <nav aria-label="Footer">
+    <a href="/concord/">Concord</a>
+    <a href="/verbasignal/">Verbasignal</a>
+    <a href="/skyweave/">Skyweave</a>
+    <a href="/interpres/">Interpres</a>
+    <a href="/#evidence">Measurements</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <span>© <span id="year">2026</span> Aquenta</span>
 </footer>
 </body>
 </html>

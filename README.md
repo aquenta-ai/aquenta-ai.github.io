@@ -6,9 +6,8 @@ Static site for Aquenta, served by GitHub Pages at aquenta.ai. No build step.
 |---|---|
 | `index.html` | Home: the desk, the products, evidence, contact |
 | `concord/`, `verbasignal/`, `skyweave/`, `interpres/` | One page per product |
-| `assets/css/style.css` | Tokens, layout and page styles |
-| `assets/css/demos.css` | The simulated consoles on the product pages |
-| `assets/js/site.js` | Menu, theme and contact form, on every page |
+| `assets/css/style.css` | All styles. Green, amber and red are for states only, never decoration |
+| `assets/js/site.js` | Menu and contact form, on every page |
 | `assets/js/desk.js` | The hold-to-talk desk on the home page |
 | `assets/js/<product>.js` | That product's demo. Shared helpers are in `lib.js` |
 | `assets/fonts/` | Self-hosted fonts and their licences |

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verbasignal, ground radio into events | Aquenta</title>
+  <title>Verbasignal, ground radio into flight events | Aquenta</title>
   <meta name="description" content="Verbasignal listens to airport ground radio, places each call on the right flight and sends a clean event stream your systems can use. On-premise.">
   <link rel="canonical" href="https://aquenta.ai/verbasignal/">
-  <meta name="theme-color" content="#00176c">
+  <meta name="theme-color" content="#b9c9ba">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aquenta">
-  <meta property="og:title" content="Verbasignal, ground radio into events | Aquenta">
+  <meta property="og:title" content="Verbasignal, ground radio into flight events | Aquenta">
   <meta property="og:description" content="Verbasignal listens to airport ground radio, places each call on the right flight and sends a clean event stream your systems can use. On-premise.">
   <meta property="og:url" content="https://aquenta.ai/verbasignal/">
   <meta property="og:image" content="https://aquenta.ai/assets/img/og/verbasignal.jpg">
@@ -18,13 +18,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
-  <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/b612.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/demos.css">
   <script>
     document.documentElement.classList.add("js");
-    try { const t = localStorage.getItem("aq-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/verbasignal.js"></script>
@@ -32,199 +30,99 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="127" height="27"></a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="/concord/">Concord</a>
-      <a href="/verbasignal/" aria-current="page">Verbasignal</a>
-      <a href="/skyweave/">Skyweave</a>
-      <a href="/interpres/">Interpres</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
-      </button>
-      <a class="btn btn-lamp" href="/?about=verbasignal#contact">Talk to us</a>
-    </nav>
-  </div>
-</header>
+<header class="nav" id="nav"><div class="nav-inner">
+  <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-navy.webp" alt="Aquenta" width="131" height="28"></a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="/concord/">Concord</a>
+    <a href="/verbasignal/" aria-current="page">Verbasignal</a>
+    <a href="/skyweave/">Skyweave</a>
+    <a href="/interpres/">Interpres</a>
+    <a class="cap" href="/?about=verbasignal#contact">Talk to us</a>
+  </nav>
+</div></header>
 
 <main id="main">
 
-<section class="product-hero">
-  <div class="wrap">
-    <div class="ph-copy">
-      <p class="pname">Verbasignal</p>
-      <h1>Every word on the radio, turned into an event you can trust</h1>
-      <div class="ph-side">
-        <p class="lede">Pushbacks, start-ups and taxi clearances are spoken, heard, then keyed in by hand, late or not at all. Verbasignal sits beside your radio and turret systems, listens to every channel, and sends events your operational systems can use directly.</p>
-        <div class="actions"><a class="btn btn-lamp" href="/?about=verbasignal#contact">Ask for a Verbasignal demo</a></div>
-      </div>
-    </div>
-    <div class="demo" aria-label="Animated example: radio transcript becoming structured events">
-      <div class="demo-bar"><span>Ground positions</span><span class="demo-tail"><span class="sim">Simulation</span></span></div>
-      <div class="vs-body">
-        <canvas class="vs-wave" id="vsWave" aria-hidden="true"></canvas>
-        <div class="vs-cols">
-          <div>
-            <div class="vs-label">Transcript</div>
-            <div class="vs-tx" id="vsTx"><div class="vs-line still"><span class="who">PILOT</span> Ground, Northwind four one seven, stand three two, request pushback.</div><div class="vs-line still"><span class="who">GROUND</span> Northwind four one seven, pushback approved, face west.</div></div>
-          </div>
-          <div>
-            <div class="vs-label">Canonical events</div>
-            <div id="vsEvents"><div class="vs-event still">{
-  <span class="k">"event_type"</span>: <span class="s">"PUSHBACK_APPROVED"</span>,
-  <span class="k">"callsign"</span>: { <span class="k">"icao"</span>: <span class="s">"NWD417"</span> },
-  <span class="k">"stand"</span>: <span class="s">"32"</span>,
-  <span class="k">"confidence"</span>: <span class="n">0.94</span>,
-  <span class="k">"status"</span>: <span class="status ok">ASSERTED</span>
-}</div></div>
-          </div>
-        </div>
-      </div>
+<section class="open">
+  <h1>Ground radio in, flight events out</h1>
+  <div><p class="say">Pushbacks and start-ups are spoken, heard, then keyed in by hand, late or not at all. Verbasignal sits beside your radio and turrets, ours or anyone else's, and turns those calls into records your systems can use.</p><a class="cap" href="/?about=verbasignal#contact">Ask to see Verbasignal</a></div>
+</section>
+
+<div class="tape">
+  <article><svg class="trace" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,68 2,72 4,68 6,72 8,68 10,72 12,68 14,72 16,68 18,72 20,68 22,72 24,68 26,72 28,68 30,72 32,68 34,71 36,66 38,76 40,59 42,85 44,62 46,78 48,39 50,88 52,52 54,116 56,40 58,115 60,37 62,110 64,50 66,111 68,20 70,105 72,27 74,109 76,55 78,108 80,40 82,89 84,60 86,98 88,54 90,87 92,56 94,78 96,65 98,72 100,67 102,72 104,67 106,73 108,68 110,74 112,63 114,92 116,54 118,93 120,53 122,96 124,46 126,94 128,35 130,106 132,20 134,112 136,17 138,120 140,15 142,111 144,50 146,116 148,23 150,112 152,41 154,100 156,56 158,96 160,53 162,79 164,66 166,78 168,66 170,71 172,67 174,72 176,69 178,72 180,63 182,82 184,65 186,87 188,62 190,96 192,51 194,108 196,26 198,100 200,19 202,95 204,53 206,109 208,55 210,92 212,39 214,108 216,51 218,84 220,27 222,92 224,30 226,104 228,52 230,87 232,55 234,84 236,61 238,75 240,68 242,73 244,68 246,72 248,67 250,72 252,65 254,85 256,57 258,87 260,62 262,89 264,43 266,81 268,37 270,105 272,55 274,108 276,37 278,112 280,41 282,114 284,26 286,84 288,55 290,108 292,24 294,89 296,46 298,95 300,54 302,84 304,59 306,79 308,62 310,73 312,68 314,73 316,69 318,72 320,67 322,73 324,65 326,84 328,61 330,80 332,52 334,98 336,57 338,91 340,47 342,113 344,40 346,118 348,49 350,98 352,29 354,121 356,38 358,92 360,52 362,102 364,52 366,107 368,35 370,84 372,56 374,92 376,55 378,84 380,65 382,72 384,68 386,73 388,68 390,72 392,68 394,74 396,63 398,87 400,62 402,77 404,39 406,103 408,30 410,95 412,24 414,117 416,48 418,114 420,22 422,112 424,34 426,96 428,42 430,92 432,55 434,104 436,49 438,106 440,59 442,102 444,47 446,93 448,52 450,83 452,64 454,71 456,67 458,71 460,68 462,73 464,68 466,75 468,57 470,83 472,58 474,83 476,40 478,93 480,35 482,93 484,51 486,103 488,24 490,91 492,23 494,123 496,22 498,118 500,56 502,108 504,25 506,84 508,50 510,89 512,46 514,89 516,53 518,90 520,65 522,74 524,67 526,71 528,69 530,73 532,67 534,71 536,67 538,75 540,63 542,80 544,51 546,91 548,52 550,85 552,49 554,86 556,37 558,110 560,42 562,87 564,49 566,100 568,31 570,116 572,41 574,114 576,34 578,97 580,47 582,95 584,42 586,88 588,49 590,83 592,63 594,78 596,65 598,71 600,68 602,72 604,67 606,72 608,68 610,72 612,68 614,72 616,68 618,72 620,68 622,72 624,68 626,72 628,68 630,72 632,68 634,72 636,68 638,72 640,68" fill="none" stroke="#a8121c" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+    <div class="heard"><p class="fine">Ground, 07:42:09</p><p>Northwind four one seven, pushback approved, face west.</p></div>
+    <div class="fstrip"><div><small>Flight</small><b>NWD417</b></div><div><small>Stand</small><b>32</b></div><div><small>Instruction</small><b>Pushback approved</b></div><div><small>Direction</small><b>Face west</b></div></div>
+    <div class="fnotes"><p class="st go">Sent</p><p>Stand 32 comes from the flight board. The callsign, the instruction and the direction were heard.</p></div></article>
+  <article><svg class="trace" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,68 2,72 4,68 6,72 8,68 10,72 12,68 14,72 16,68 18,72 20,68 22,72 24,68 26,72 28,68 30,72 32,68 34,71 36,69 38,74 40,66 42,74 44,61 46,89 48,50 50,92 52,58 54,91 56,54 58,84 60,57 62,87 64,28 66,111 68,29 70,113 72,50 74,95 76,31 78,114 80,21 82,121 84,52 86,109 88,28 90,105 92,49 94,103 96,53 98,119 100,25 102,102 104,48 106,112 108,41 110,107 112,36 114,92 116,52 118,91 120,55 122,79 124,60 126,85 128,66 130,73 132,65 134,72 136,68 138,72 140,68 142,73 144,69 146,72 148,69 150,72 152,67 154,75 156,59 158,78 160,57 162,91 164,62 166,79 168,57 170,98 172,44 174,87 176,49 178,87 180,43 182,84 184,32 186,117 188,19 190,113 192,17 194,85 196,44 198,125 200,23 202,101 204,17 206,109 208,23 210,95 212,50 214,99 216,53 218,95 220,26 222,91 224,60 226,81 228,57 230,98 232,54 234,83 236,62 238,91 240,60 242,76 244,67 246,72 248,68 250,73 252,69 254,71 256,68 258,71 260,67 262,71 264,68 266,75 268,65 270,82 272,60 274,78 276,58 278,77 280,54 282,84 284,39 286,102 288,46 290,81 292,51 294,90 296,51 298,91 300,24 302,89 304,55 306,121 308,33 310,125 312,39 314,122 316,29 318,117 320,26 322,104 324,53 326,91 328,24 330,116 332,25 334,93 336,38 338,105 340,42 342,101 344,48 346,93 348,49 350,81 352,50 354,88 356,65 358,82 360,62 362,74 364,69 366,73 368,69 370,73 372,67 374,71 376,69 378,72 380,67 382,77 384,59 386,76 388,65 390,90 392,64 394,95 396,60 398,99 400,40 402,105 404,43 406,109 408,52 410,106 412,46 414,117 416,27 418,102 420,35 422,85 424,55 426,109 428,35 430,120 432,31 434,90 436,42 438,114 440,36 442,83 444,26 446,112 448,56 450,99 452,48 454,103 456,52 458,85 460,51 462,98 464,62 466,78 468,56 470,85 472,62 474,75 476,65 478,73 480,69 482,73 484,69 486,72 488,67 490,72 492,67 494,72 496,63 498,74 500,65 502,81 504,59 506,86 508,45 510,94 512,62 514,87 516,45 518,95 520,36 522,98 524,56 526,91 528,25 530,97 532,26 534,123 536,31 538,112 540,31 542,97 544,18 546,103 548,18 550,96 552,22 554,114 556,34 558,99 560,53 562,108 564,47 566,101 568,56 570,82 572,58 574,97 576,59 578,94 580,58 582,83 584,62 586,79 588,67 590,74 592,67 594,71 596,68 598,72 600,68 602,71 604,69 606,72 608,68 610,72 612,68 614,72 616,68 618,72 620,68 622,72 624,68 626,72 628,68 630,72 632,68 634,72 636,68 638,72 640,68" fill="none" stroke="#a8121c" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+    <div class="heard"><p class="fine">Ground, 07:43:31</p><p>Eight zero five, start-up approved.</p></div>
+    <div class="fstrip"><div><small>Flight</small><b>MRD805</b></div><div><small>Stand</small><b>6</b></div><div><small>Instruction</small><b>Start-up approved</b></div><div><small>Direction</small><b>None given</b></div></div>
+    <div class="fnotes"><p class="st go">Sent</p><p>Only part of the callsign was said. One flight on the board ends in 805 and had asked to start, so the rules accept the match.</p></div></article>
+  <article><svg class="trace" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,60 2,82 4,57 6,86 8,58 10,85 12,69 14,78 16,54 18,81 20,55 22,72 24,62 26,74 28,61 30,80 32,69 34,85 36,57 38,72 40,66 42,85 44,61 46,86 48,55 50,73 52,65 54,81 56,56 58,78 60,54 62,84 64,61 66,74 68,56 70,101 72,61 74,83 76,36 78,76 80,41 82,76 84,67 86,87 88,53 90,74 92,41 94,85 96,56 98,86 100,43 102,84 104,53 106,100 108,50 110,72 112,54 114,76 116,57 118,83 120,53 122,82 124,57 126,86 128,69 130,81 132,59 134,81 136,64 138,82 140,61 142,84 144,58 146,73 148,59 150,80 152,59 154,76 156,63 158,79 160,59 162,78 164,62 166,78 168,61 170,78 172,55 174,91 176,41 178,88 180,51 182,102 184,60 186,82 188,50 190,109 192,47 194,100 196,55 198,98 200,29 202,91 204,60 206,98 208,56 210,107 212,48 214,88 216,50 218,103 220,54 222,90 224,53 226,88 228,54 230,88 232,57 234,88 236,58 238,85 240,64 242,87 244,60 246,81 248,58 250,83 252,61 254,75 256,62 258,83 260,68 262,78 264,55 266,73 268,63 270,82 272,62 274,83 276,56 278,78 280,52 282,91 284,55 286,93 288,60 290,91 292,54 294,94 296,59 298,102 300,41 302,101 304,30 306,84 308,53 310,110 312,55 314,109 316,40 318,85 320,58 322,92 324,58 326,102 328,57 330,88 332,48 334,88 336,45 338,92 340,43 342,89 344,53 346,89 348,63 350,82 352,58 354,80 356,61 358,80 360,55 362,75 364,68 366,72 368,54 370,74 372,54 374,84 376,60 378,76 380,64 382,81 384,56 386,80 388,68 390,71 392,57 394,85 396,62 398,73 400,55 402,75 404,66 406,86 408,52 410,86 412,58 414,99 416,66 418,86 420,62 422,89 424,59 426,110 428,64 430,75 432,42 434,73 436,54 438,72 440,66 442,73 444,60 446,79 448,68 450,92 452,66 454,80 456,55 458,78 460,67 462,83 464,68 466,71 468,66 470,74 472,64 474,75 476,55 478,80 480,59 482,82 484,64 486,73 488,65 490,79 492,68 494,86 496,63 498,71 500,58 502,73 504,54 506,75 508,63 510,86 512,54 514,79 516,62 518,85 520,65 522,76 524,64 526,86 528,36 530,84 532,68 534,102 536,59 538,107 540,61 542,77 544,65 546,82 548,47 550,109 552,44 554,97 556,67 558,83 560,54 562,86 564,43 566,99 568,46 570,88 572,63 574,73 576,54 578,72 580,58 582,78 584,60 586,81 588,69 590,85 592,63 594,75 596,54 598,72 600,67 602,81 604,68 606,78 608,56 610,86 612,65 614,84 616,59 618,86 620,66 622,82 624,56 626,78 628,68 630,73 632,67 634,72 636,67 638,80 640,68" fill="none" stroke="#a8121c" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+    <div class="heard"><p class="fine">Ground, 07:44:02</p><p>…niner… line up and… …</p></div>
+    <div class="fstrip off"><div class="no"><small>Flight</small><b>Not placed</b></div><div><small>Stand</small><b>–</b></div><div><small>Instruction</small><b>Line-up, in part</b></div><div class="no"><small>Direction</small><b>Not heard</b></div></div>
+    <div class="fnotes"><p class="st stop">Sent as unresolved</p><p>A digit and half an instruction. No flight can be named, so none is, and the audio reference goes with it.</p></div></article>
+</div>
+<p class="under">Three simulated calls. The traces are drawn, and the flights are invented.</p>
+
+<section aria-label="What works today"><div class="stage two">
+  <div><h2 class="st go">On site today</h2><ul><li>Listening to every ground position at a hub airport</li><li>Placing calls on flights from the live flight board</li><li>Sending start-up and pushback records to airport systems</li><li>The live departure bay, and replay of any past day</li><li>A quality report by email every morning</li></ul></div>
+  <div><h2 class="st wait">Shown in demonstrations</h2><ul><li>Asking questions of the record in plain language</li><li>Handling a reported incident through to approved messages. Delivery is simulated</li><li>Passenger announcements in 23 languages</li></ul></div>
+</div></section>
+
+<section class="unit" id="lanes">
+  <h2 class="label">The departure bay</h2>
+  <p class="say">Each departure is a strip. It moves across as its calls are heard, and it is flagged when it waits too long, runs past schedule or isn't on the flight board.</p>
+  <div class="bay" id="obConsole" style="margin-top:26px">
+    <div class="demo-bar"><span>Simulated, with invented flights and demonstration thresholds</span><span class="demo-tail"><span>30 times speed</span><b id="obClock">07:42:00</b></span></div>
+    <div class="ob-tiles" id="obTiles"></div>
+    <div class="ob-lanes" id="obLanes" tabindex="0" role="region" aria-label="Departure lanes"></div>
+    <div class="ob-foot">
+      <div><div class="t1"><b>Departures by hour</b><span class="ob-keys"><i class="k-dom"></i>Domestic<i class="k-int"></i>International</span></div><div class="ob-bars" id="obBars"></div></div>
+      <div class="ob-ex"><div class="t1"><b>Needs a look</b><span>Voice and flight board both live</span></div><ul id="obEx"></ul></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap split" style="--c:var(--accent)">
-    <div class="head"><h2>Careful about what it claims to have heard</h2></div>
-    <ul class="rules">
-        <li><b>Canonical events, not transcripts</b> Typed movement milestones with callsign, stand, position, timing, confidence and full provenance, published against a versioned schema.</li>
-        <li><b>Placed on the right flight</b> Every call is matched to the live flight board by callsign, tail, stand, or the aircraft named the turn before. Around 95% of approvals land on the right flight, and anything it cannot place is refused, not guessed.</li>
-        <li><b>Episodic and semantic memory</b> Built around a memory of what your site has heard and confirmed (every operator correction becomes an episode) and what it knows (airline aliases, stands, taxiways). It gets sharper with every shift.</li>
-        <li><b>AI interprets, rules authorise</b> A model may pick a flight from a checked list, but a deterministic verifier must confirm it and a state machine is the final authority. A model never writes operational state.</li>
-        <li><b>Emit early, revise honestly</b> Each record goes out at once and is re-sent under the same ID when the board shows the off-block. Calls said after a flight was due are held back, and unclear calls are delivered as unresolved, never silently dropped or guessed.</li>
-        <li><b>Built for real radio</b> A fresh voice detector for every recording, redundant feeds transcribed once, a second copy read only when the first heard an event it could not place, and defences against silence hallucinations.</li>
-        <li><b>Speaks back, in your passengers' languages</b> Events become announcements written and voiced on-prem, with every flight, gate and belt number checked before anything is played.</li>
-      </ul>
+<section class="unit" id="field">
+  <h2 class="label">At the airport</h2>
+  <div class="sheets">
+    <div><h3>Results</h3><table class="paper"><caption class="sr">Results</caption><tbody><tr><th scope="row">84 to 92%</th><td>of departure requests and approvals captured, depending on the type of call. An unseen eight-hour window with 279 departures</td></tr><tr><th scope="row">About 95%</th><td>of pushback and start-up approvals on the right flight. One full day in December 2026</td></tr><tr><th scope="row">35 seconds</th><td>from voice to record, at the median. About 70 seconds at the 95th percentile</td></tr><tr><th scope="row">300,000+</th><td>transmissions processed, over three weeks of continuous ground radio</td></tr></tbody></table><p class="fine" style="margin-top:12px">So some calls are missed. The morning report counts them.</p></div>
+    <div><h3>How it is installed</h3><table class="paper"><caption class="sr">Installation</caption><tbody><tr><th scope="row">Audio in</th><td>Live turret RTP and recorder audio. Duplicate feeds are transcribed once</td></tr><tr><th scope="row">Records out</th><td>Sent at once, then again under the same ID when the flight board shows off-block</td></tr><tr><th scope="row">Deployment</th><td>An air-gapped GPU appliance with an offline licence</td></tr><tr><th scope="row">Privacy</th><td>No transcript text in the logs</td></tr></tbody></table></div>
   </div>
 </section>
 
-<section class="tint" id="lanes">
-  <div class="wrap">
-    <div class="head">
-      <h2>Every departure, lane by lane, as it is heard</h2>
-      <p class="lede">Each flight moves through pushback and start-up as its calls come in. It ages against thresholds your operations team sets, and is flagged when it waits too long, runs past schedule or is missing from the flight board.</p>
-    </div>
-    <div id="obConsole">
-      <div class="demo ob-demo" aria-label="Animated example: departure event lanes with fictional flights">
-        <div class="demo-bar"><span>Departure lanes</span><span class="demo-tail"><span class="ob-mode">30× speed</span><b class="ob-clock" id="obClock">07:42:00</b></span></div>
-        <div class="ob-tiles" id="obTiles"></div>
-        <div class="ob-lanes" id="obLanes"></div>
-        <div class="ob-foot">
-          <div class="ob-chart">
-            <div class="vs-label">Departures by hour <span class="ob-keys"><i class="k-dom"></i>Domestic <i class="k-int"></i>International</span></div>
-            <div class="ob-bars" id="obBars"></div>
-          </div>
-          <div class="ob-ex">
-            <div class="vs-label">Exceptions and source health <span class="ob-health">Voice <b>✓ live</b> · Board <b>✓ live</b></span></div>
-            <ul id="obEx"></ul>
-          </div>
-        </div>
-        <div class="ob-note">Simulation. Fictional flights and figures, demonstration thresholds.</div>
-      </div>
-    </div>
-    <div class="modes">
-      <div><b>Observe</b><p>Departure lanes, waiting times, departures against schedule, and the health of every voice source.</p></div>
-      <div><b>Ask</b><p>Questions in plain language. Every figure is checked against the record, every flight opens its timeline, and it never guesses at a cause.</p></div>
-      <div><b>Act</b><p>A reported incident is checked, verified by a person and drafted in two languages. It goes out only once approved, and every step is logged.</p></div>
-      <div><b>Replay</b><p>Any past day at up to 240 times speed, showing only what was known at that moment.</p></div>
-    </div>
-  </div>
+<section class="unit">
+  <h2 class="label">How a call is judged</h2>
+  <dl class="cols">
+    <div><dt>Finding the flight</dt><dd>By callsign, tail, stand, or the aircraft named in the turn before. If none of those settles it, the call is refused a flight.</dd></div>
+    <div><dt>Checking the model</dt><dd>A model may pick from a short list of real flights. A fixed rule has to confirm the pick before anything is sent.</dd></div>
+    <div><dt>Calls that come too late</dt><dd>A departure call said after the flight was already due off is held back.</dd></div>
+    <div><dt>Poor audio</dt><dd>Each recording gets a fresh voice detector. When the first copy of a call can't be placed, a second copy from another feed is read.</dd></div>
+    <div><dt>Learning the site</dt><dd>Airline nicknames, stands and taxiways are part of its knowledge, and each correction by an operator is remembered.</dd></div>
+    <div><dt>What your systems receive</dt><dd>A typed record with flight, stand, time, confidence and source, in a versioned JSON schema.</dd></div>
+  </dl>
 </section>
 
-<section id="announcements">
-  <div class="wrap">
-    <div class="head">
-      <h2>The same event can speak, in <span id="vaCount">23</span> languages</h2>
-      <p class="lede">An on-premise language model writes the announcement from the event and the flight board. A fixed check confirms that no flight, gate or belt number changed on the way. Display boards and apps get all 23 languages, and the PA voice covers English and Hindi today.</p>
-    </div>
-    <div id="vaDownstream" style="--c:#6ff0e6">
-      <div class="demo va-demo" aria-label="Animated example: an operational event becoming a spoken announcement in several languages">
-        <div class="demo-bar"><span>Announcements</span><span class="demo-tail"><span class="sim">Simulation</span></span></div>
-        <div class="va-flow">
-          <div class="va-step">
-            <div class="vs-label"><span class="va-n">1</span> Event</div>
-            <div class="vs-event show va-json" id="vaEvent"></div>
-            <div class="va-ctx">
-              <span class="va-chip">Flight board · from Mumbai</span>
-              <span class="va-chip">Baggage · belt 5</span>
-            </div>
-          </div>
-          <div class="va-arrow" aria-hidden="true"></div>
-          <div class="va-step">
-            <div class="vs-label"><span class="va-n">2</span> Written on-prem</div>
-            <div class="va-card va-en" id="vaWritten"></div>
-            <div class="va-checks" id="vaChecks">
-              <span class="va-check">flight 417 kept</span>
-              <span class="va-check">belt 5 kept</span>
-              <span class="va-check">category on list</span>
-            </div>
-          </div>
-          <div class="va-arrow" aria-hidden="true"></div>
-          <div class="va-step">
-            <div class="vs-label"><span class="va-n">3</span> Translated &amp; spoken</div>
-            <div class="va-langs" id="vaLangs" role="list"></div>
-            <div class="va-card va-said" id="vaSaid" aria-live="off"></div>
-            <canvas class="va-wave" id="vaWave"></canvas>
-            <div class="va-out">
-              <span class="va-dest" id="vaPA"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>PA voice</span>
-              <span class="va-dest on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Display boards</span>
-              <span class="va-dest on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>App &amp; SMS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="tint" id="field">
-  <div class="wrap split">
-    <div class="head">
-      <div><span class="tag field">On site</span></div>
-      <h2>On the apron at a hub airport</h2>
-      <p>A major international hub airport. Installed beside its existing turrets and voice recorders, reading ground-control radio across every position, around the clock.</p>
-    </div>
-    <div class="specone">
-        <ul class="spec">
-          <li><span>Corpus</span><b>3 weeks of continuous ground radio, 300k+ transmissions after de-duplication</b></li>
-          <li><span>Capture</span><b>Live turret RTP and recorder audio, redundant feeds transcribed once</b></li>
-          <li><span>Coverage</span><b>84 to 92% of departure requests and approvals captured, by event type, over an unseen eight-hour window of 279 departures</b></li>
-          <li><span>Placement</span><b>About 95% of pushback and start-up approvals on the right flight, over one full day in December 2026</b></li>
-          <li><span>Delivery</span><b>Sent at once, re-sent under the same ID at off-block. Median 35 seconds from voice to record, 70 seconds at the 95th percentile</b></li>
-          <li><span>Reporting</span><b>A quality report every morning: coverage, accuracy, outages and refusals</b></li>
-          <li><span>Deployment</span><b>Air-gapped GPU appliance, offline-signed licence, no transcript text in logs</b></li>
-        </ul>
-    </div>
-  </div>
-</section>
-
-<section class="next">
-  <div class="wrap">
-    <h2>Skyweave puts the whole airspace in one picture</h2>
-    <div class="actions"><a class="btn btn-lamp" href="/skyweave/">See Skyweave</a><a class="btn btn-line" href="/#contact">Talk to us</a></div>
-  </div>
+<section class="unit" id="announcements">
+  <h2 class="label">One event, many languages</h2>
+  <p class="say">The same record can become a passenger announcement. A model on your premises writes it, a fixed check confirms no flight, gate or belt number has changed, and it goes to boards and apps in 23 languages. The PA voice speaks English and Hindi. Here are five.</p>
+  <div style="margin-top:26px">  <table class="paper"><thead><tr><th scope="col">Language</th><th scope="col">Announcement</th><th scope="col">Where it goes</th></tr></thead><tbody><tr><th scope="row">English</th><td lang="en">Passengers arriving on Northwind flight 417 from Mumbai, your baggage will be on belt 5. Thank you.</td><td>PA voice, boards, app</td></tr><tr><th scope="row">Hindi</th><td lang="hi">मुंबई से आने वाली नॉर्थविंड उड़ान 417 के यात्रियों का सामान बेल्ट 5 पर आएगा। धन्यवाद।</td><td>PA voice, boards, app</td></tr><tr><th scope="row">Tamil</th><td lang="ta">மும்பையிலிருந்து வரும் நார்த்விண்ட் விமானம் 417 பயணிகளின் உடைமைகள் பெல்ட் 5 இல் வரும். நன்றி.</td><td>Boards, app</td></tr><tr><th scope="row">Bengali</th><td lang="bn">মুম্বাই থেকে আগত নর্থউইন্ড ফ্লাইট 417-এর যাত্রীদের লাগেজ বেল্ট 5-এ আসবে। ধন্যবাদ।</td><td>Boards, app</td></tr><tr><th scope="row">Marathi</th><td lang="mr">मुंबईहून येणाऱ्या नॉर्थविंड विमान 417 च्या प्रवाशांचे सामान बेल्ट 5 वर येईल. धन्यवाद.</td><td>Boards, app</td></tr></tbody></table></div>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="113" height="24" loading="lazy"></a>
-    <nav aria-label="Footer">
-      <a href="/concord/">Concord</a>
-      <a href="/verbasignal/">Verbasignal</a>
-      <a href="/skyweave/">Skyweave</a>
-      <a href="/interpres/">Interpres</a>
-      <a href="/#evidence">Evidence</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <span>© <span id="year">2026</span> Aquenta</span>
-  </div>
+  <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-navy.webp" alt="Aquenta" width="121" height="26" loading="lazy"></a>
+  <nav aria-label="Footer">
+    <a href="/concord/">Concord</a>
+    <a href="/verbasignal/">Verbasignal</a>
+    <a href="/skyweave/">Skyweave</a>
+    <a href="/interpres/">Interpres</a>
+    <a href="/#evidence">Measurements</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <span>© <span id="year">2026</span> Aquenta</span>
 </footer>
 </body>
 </html>

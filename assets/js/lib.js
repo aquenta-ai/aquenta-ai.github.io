@@ -2,7 +2,6 @@
 
 export const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const $ = (s, r = document) => r.querySelector(s);
-export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export function fitCanvas(c) {
   const dpr = Math.min(devicePixelRatio || 1, 2);

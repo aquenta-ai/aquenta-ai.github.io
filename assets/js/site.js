@@ -10,13 +10,6 @@ addEventListener("keydown", e => {
   if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); }
 });
 
-$("#themeToggle").addEventListener("click", () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("aq-theme", root.dataset.theme); } catch (e) {}
-});
-
 $("#year").textContent = new Date().getFullYear();
 
 /* Contact form (Web3Forms + hCaptcha) */

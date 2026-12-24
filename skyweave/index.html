@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyweave airspace picture and copilot | Aquenta</title>
+  <meta name="description" content="Skyweave brings traffic, weather, NOTAMs and capacity into one read-only airspace picture, with a copilot that answers only from live data.">
+  <link rel="canonical" href="https://aquenta.ai/skyweave/">
+  <meta name="theme-color" content="#00176c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aquenta">
+  <meta property="og:title" content="Skyweave airspace picture and copilot | Aquenta">
+  <meta property="og:description" content="Skyweave brings traffic, weather, NOTAMs and capacity into one read-only airspace picture, with a copilot that answers only from live data.">
+  <meta property="og:url" content="https://aquenta.ai/skyweave/">
+  <meta property="og:image" content="https://aquenta.ai/assets/img/og/skyweave.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+  <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/demos.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { const t = localStorage.getItem("aq-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/skyweave.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="127" height="27"></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="/concord/">Concord</a>
+      <a href="/verbasignal/">Verbasignal</a>
+      <a href="/skyweave/" aria-current="page">Skyweave</a>
+      <a href="/interpres/">Interpres</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-lamp" href="/?about=skyweave#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="product-hero">
+  <div class="wrap">
+    <div class="ph-copy">
+      <p class="pname">Skyweave</p>
+      <h1>One sky, one picture, and you can ask it anything</h1>
+      <div class="ph-side">
+        <p class="lede">Air navigation and airport teams juggle separate systems for surveillance, weather, notices and capacity, often split across flight regions. Skyweave brings them into one read-only picture for every role, with a copilot you can talk to.</p>
+        <div class="actions"><a class="btn btn-lamp" href="/?about=skyweave#contact">Ask for a Skyweave demo</a></div>
+      </div>
+    </div>
+    <div class="demo" aria-label="Animated example: airspace map with a weather cell and copilot conversation">
+      <div class="demo-bar"><span>Operating picture</span><span class="demo-tail"><span class="sim">Simulation</span></span></div>
+      <div class="sw-body">
+        <canvas id="swMap"></canvas>
+        <div class="sw-legend">
+          <span><i style="background:#8fb0ff"></i>Traffic</span>
+          <span><i style="background:#ff7b89"></i>In hazard</span>
+          <span><i style="background:#f5a524"></i>Convective cell</span>
+          <span><i style="background:#5ff0b0"></i>Aerodrome</span>
+        </div>
+        <span class="sw-tag">ADVISORY</span>
+        <div class="sw-chat" id="swChat"><div class="sw-msg user still">Delay risk at Field B?</div><div class="sw-msg ai still"><b>High</b>, about 35 min. Convective cell over the field and demand above capacity. Source: weather, traffic</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="head"><h2>Answers that come from the data on screen</h2></div>
+    <ul class="rules">
+        <li><b>Talk to the airspace</b> A voice and text copilot that answers from live data, flies the map to what matters and drafts situation briefings in seconds.</li>
+        <li><b>Grounded, never invented</b> The copilot can only speak about flights, stations and hazards that exist in the data. Every answer cites its source.</li>
+        <li><b>Correlation and prediction</b> Aircraft inside hazard cells, flight-category changes at the field, and delay risk per airport with a stated reason and a suggested mitigation.</li>
+        <li><b>Read-only by design</b> Skyweave sits above your air traffic systems with no write path into them. It informs; it never issues a clearance.</li>
+        <li><b>Replay anything</b> Live, simulated and recorded feeds share one schema. Scrub the timeline to see the picture as it stood at any moment.</li>
+      </ul>
+  </div>
+</section>
+
+<section class="tint" id="field">
+  <div class="wrap split">
+    <div class="head">
+      <div><span class="tag bench">Demonstrated</span></div>
+      <h2>Across a national airspace</h2>
+      <p>A national air navigation service provider. One picture over several flight information regions, a copilot in several languages for operations staff, and a view for each role.</p>
+    </div>
+    <div class="specone">
+        <ul class="spec">
+          <li><span>Surveillance</span><b>ADS-B plus ASTERIX radar and fused-track feeds, from multicast or recorded capture</b></li>
+          <li><span>Weather</span><b>METAR, SIGMET and AIRMET, mapped to hazard polygons and flight categories</b></li>
+          <li><span>Throughput</span><b>A full day of national surveillance ingested in under 30 minutes</b></li>
+          <li><span>Replay</span><b>Any moment reconstructable, at up to 3600× real time</b></li>
+          <li><span>Updates</span><b>Sub-2-second push to every console</b></li>
+          <li><span>Safety</span><b>No write path into ATC systems, audit-logged AI outputs, human sign-off</b></li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <h2>Interpres translates testimony as it is spoken</h2>
+    <div class="actions"><a class="btn btn-lamp" href="/interpres/">See Interpres</a><a class="btn btn-line" href="/#contact">Talk to us</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="113" height="24" loading="lazy"></a>
+    <nav aria-label="Footer">
+      <a href="/concord/">Concord</a>
+      <a href="/verbasignal/">Verbasignal</a>
+      <a href="/skyweave/">Skyweave</a>
+      <a href="/interpres/">Interpres</a>
+      <a href="/#evidence">Evidence</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <span>© <span id="year">2026</span> Aquenta</span>
+  </div>
+</footer>
+</body>
+</html>

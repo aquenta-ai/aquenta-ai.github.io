@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verbasignal, ground radio into events | Aquenta</title>
+  <meta name="description" content="Verbasignal listens to airport ground radio, places each call on the right flight and sends a clean event stream your systems can use. On-premise.">
+  <link rel="canonical" href="https://aquenta.ai/verbasignal/">
+  <meta name="theme-color" content="#00176c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aquenta">
+  <meta property="og:title" content="Verbasignal, ground radio into events | Aquenta">
+  <meta property="og:description" content="Verbasignal listens to airport ground radio, places each call on the right flight and sends a clean event stream your systems can use. On-premise.">
+  <meta property="og:url" content="https://aquenta.ai/verbasignal/">
+  <meta property="og:image" content="https://aquenta.ai/assets/img/og/verbasignal.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+  <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/demos.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { const t = localStorage.getItem("aq-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/verbasignal.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="127" height="27"></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="/concord/">Concord</a>
+      <a href="/verbasignal/" aria-current="page">Verbasignal</a>
+      <a href="/skyweave/">Skyweave</a>
+      <a href="/interpres/">Interpres</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-lamp" href="/?about=verbasignal#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="product-hero">
+  <div class="wrap">
+    <div class="ph-copy">
+      <p class="pname">Verbasignal</p>
+      <h1>Every word on the radio, turned into an event you can trust</h1>
+      <div class="ph-side">
+        <p class="lede">Pushbacks, start-ups and taxi clearances are spoken, heard, then keyed in by hand, late or not at all. Verbasignal sits beside your radio and turret systems, listens to every channel, and sends events your operational systems can use directly.</p>
+        <div class="actions"><a class="btn btn-lamp" href="/?about=verbasignal#contact">Ask for a Verbasignal demo</a></div>
+      </div>
+    </div>
+    <div class="demo" aria-label="Animated example: radio transcript becoming structured events">
+      <div class="demo-bar"><span>Ground positions</span><span class="demo-tail"><span class="sim">Simulation</span></span></div>
+      <div class="vs-body">
+        <canvas class="vs-wave" id="vsWave" aria-hidden="true"></canvas>
+        <div class="vs-cols">
+          <div>
+            <div class="vs-label">Transcript</div>
+            <div class="vs-tx" id="vsTx"><div class="vs-line still"><span class="who">PILOT</span> Ground, Northwind four one seven, stand three two, request pushback.</div><div class="vs-line still"><span class="who">GROUND</span> Northwind four one seven, pushback approved, face west.</div></div>
+          </div>
+          <div>
+            <div class="vs-label">Canonical events</div>
+            <div id="vsEvents"><div class="vs-event still">{
+  <span class="k">"event_type"</span>: <span class="s">"PUSHBACK_APPROVED"</span>,
+  <span class="k">"callsign"</span>: { <span class="k">"icao"</span>: <span class="s">"NWD417"</span> },
+  <span class="k">"stand"</span>: <span class="s">"32"</span>,
+  <span class="k">"confidence"</span>: <span class="n">0.94</span>,
+  <span class="k">"status"</span>: <span class="status ok">ASSERTED</span>
+}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split" style="--c:var(--accent)">
+    <div class="head"><h2>Careful about what it claims to have heard</h2></div>
+    <ul class="rules">
+        <li><b>Canonical events, not transcripts</b> Typed movement milestones with callsign, stand, position, timing, confidence and full provenance, published against a versioned schema.</li>
+        <li><b>Placed on the right flight</b> Every call is matched to the live flight board by callsign, tail, stand, or the aircraft named the turn before. Around 95% of approvals land on the right flight, and anything it cannot place is refused, not guessed.</li>
+        <li><b>Episodic and semantic memory</b> Built around a memory of what your site has heard and confirmed (every operator correction becomes an episode) and what it knows (airline aliases, stands, taxiways). It gets sharper with every shift.</li>
+        <li><b>AI interprets, rules authorise</b> A model may pick a flight from a checked list, but a deterministic verifier must confirm it and a state machine is the final authority. A model never writes operational state.</li>
+        <li><b>Emit early, revise honestly</b> Each record goes out at once and is re-sent under the same ID when the board shows the off-block. Calls said after a flight was due are held back, and unclear calls are delivered as unresolved, never silently dropped or guessed.</li>
+        <li><b>Built for real radio</b> A fresh voice detector for every recording, redundant feeds transcribed once, a second copy read only when the first heard an event it could not place, and defences against silence hallucinations.</li>
+        <li><b>Speaks back, in your passengers' languages</b> Events become announcements written and voiced on-prem, with every flight, gate and belt number checked before anything is played.</li>
+      </ul>
+  </div>
+</section>
+
+<section class="tint" id="lanes">
+  <div class="wrap">
+    <div class="head">
+      <h2>Every departure, lane by lane, as it is heard</h2>
+      <p class="lede">Each flight moves through pushback and start-up as its calls come in. It ages against thresholds your operations team sets, and is flagged when it waits too long, runs past schedule or is missing from the flight board.</p>
+    </div>
+    <div id="obConsole">
+      <div class="demo ob-demo" aria-label="Animated example: departure event lanes with fictional flights">
+        <div class="demo-bar"><span>Departure lanes</span><span class="demo-tail"><span class="ob-mode">30× speed</span><b class="ob-clock" id="obClock">07:42:00</b></span></div>
+        <div class="ob-tiles" id="obTiles"></div>
+        <div class="ob-lanes" id="obLanes"></div>
+        <div class="ob-foot">
+          <div class="ob-chart">
+            <div class="vs-label">Departures by hour <span class="ob-keys"><i class="k-dom"></i>Domestic <i class="k-int"></i>International</span></div>
+            <div class="ob-bars" id="obBars"></div>
+          </div>
+          <div class="ob-ex">
+            <div class="vs-label">Exceptions and source health <span class="ob-health">Voice <b>✓ live</b> · Board <b>✓ live</b></span></div>
+            <ul id="obEx"></ul>
+          </div>
+        </div>
+        <div class="ob-note">Simulation. Fictional flights and figures, demonstration thresholds.</div>
+      </div>
+    </div>
+    <div class="modes">
+      <div><b>Observe</b><p>Departure lanes, waiting times, departures against schedule, and the health of every voice source.</p></div>
+      <div><b>Ask</b><p>Questions in plain language. Every figure is checked against the record, every flight opens its timeline, and it never guesses at a cause.</p></div>
+      <div><b>Act</b><p>A reported incident is checked, verified by a person and drafted in two languages. It goes out only once approved, and every step is logged.</p></div>
+      <div><b>Replay</b><p>Any past day at up to 240 times speed, showing only what was known at that moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="announcements">
+  <div class="wrap">
+    <div class="head">
+      <h2>The same event can speak, in <span id="vaCount">23</span> languages</h2>
+      <p class="lede">An on-premise language model writes the announcement from the event and the flight board. A fixed check confirms that no flight, gate or belt number changed on the way. Display boards and apps get all 23 languages, and the PA voice covers English and Hindi today.</p>
+    </div>
+    <div id="vaDownstream" style="--c:#6ff0e6">
+      <div class="demo va-demo" aria-label="Animated example: an operational event becoming a spoken announcement in several languages">
+        <div class="demo-bar"><span>Announcements</span><span class="demo-tail"><span class="sim">Simulation</span></span></div>
+        <div class="va-flow">
+          <div class="va-step">
+            <div class="vs-label"><span class="va-n">1</span> Event</div>
+            <div class="vs-event show va-json" id="vaEvent"></div>
+            <div class="va-ctx">
+              <span class="va-chip">Flight board · from Mumbai</span>
+              <span class="va-chip">Baggage · belt 5</span>
+            </div>
+          </div>
+          <div class="va-arrow" aria-hidden="true"></div>
+          <div class="va-step">
+            <div class="vs-label"><span class="va-n">2</span> Written on-prem</div>
+            <div class="va-card va-en" id="vaWritten"></div>
+            <div class="va-checks" id="vaChecks">
+              <span class="va-check">flight 417 kept</span>
+              <span class="va-check">belt 5 kept</span>
+              <span class="va-check">category on list</span>
+            </div>
+          </div>
+          <div class="va-arrow" aria-hidden="true"></div>
+          <div class="va-step">
+            <div class="vs-label"><span class="va-n">3</span> Translated &amp; spoken</div>
+            <div class="va-langs" id="vaLangs" role="list"></div>
+            <div class="va-card va-said" id="vaSaid" aria-live="off"></div>
+            <canvas class="va-wave" id="vaWave"></canvas>
+            <div class="va-out">
+              <span class="va-dest" id="vaPA"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>PA voice</span>
+              <span class="va-dest on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Display boards</span>
+              <span class="va-dest on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>App &amp; SMS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="field">
+  <div class="wrap split">
+    <div class="head">
+      <div><span class="tag field">On site</span></div>
+      <h2>On the apron at a hub airport</h2>
+      <p>A major international hub airport. Installed beside its existing turrets and voice recorders, reading ground-control radio across every position, around the clock.</p>
+    </div>
+    <div class="specone">
+        <ul class="spec">
+          <li><span>Corpus</span><b>3 weeks of continuous ground radio, 300k+ transmissions after de-duplication</b></li>
+          <li><span>Capture</span><b>Live turret RTP and recorder audio, redundant feeds transcribed once</b></li>
+          <li><span>Coverage</span><b>84 to 92% of departure requests and approvals captured, by event type, over an unseen eight-hour window of 279 departures</b></li>
+          <li><span>Placement</span><b>About 95% of pushback and start-up approvals on the right flight, over one full day in December 2026</b></li>
+          <li><span>Delivery</span><b>Sent at once, re-sent under the same ID at off-block. Median 35 seconds from voice to record, 70 seconds at the 95th percentile</b></li>
+          <li><span>Reporting</span><b>A quality report every morning: coverage, accuracy, outages and refusals</b></li>
+          <li><span>Deployment</span><b>Air-gapped GPU appliance, offline-signed licence, no transcript text in logs</b></li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <h2>Skyweave puts the whole airspace in one picture</h2>
+    <div class="actions"><a class="btn btn-lamp" href="/skyweave/">See Skyweave</a><a class="btn btn-line" href="/#contact">Talk to us</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="113" height="24" loading="lazy"></a>
+    <nav aria-label="Footer">
+      <a href="/concord/">Concord</a>
+      <a href="/verbasignal/">Verbasignal</a>
+      <a href="/skyweave/">Skyweave</a>
+      <a href="/interpres/">Interpres</a>
+      <a href="/#evidence">Evidence</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <span>© <span id="year">2026</span> Aquenta</span>
+  </div>
+</footer>
+</body>
+</html>

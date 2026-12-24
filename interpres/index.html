@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interpres live court translation | Aquenta</title>
+  <meta name="description" content="Interpres transcribes and translates testimony as people speak, keeps the original beside every line, and runs entirely on the court&#39;s own hardware.">
+  <link rel="canonical" href="https://aquenta.ai/interpres/">
+  <meta name="theme-color" content="#00176c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aquenta">
+  <meta property="og:title" content="Interpres live court translation | Aquenta">
+  <meta property="og:description" content="Interpres transcribes and translates testimony as people speak, keeps the original beside every line, and runs entirely on the court&#39;s own hardware.">
+  <meta property="og:url" content="https://aquenta.ai/interpres/">
+  <meta property="og:image" content="https://aquenta.ai/assets/img/og/interpres.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+  <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/demos.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { const t = localStorage.getItem("aq-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/interpres.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="127" height="27"></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="/concord/">Concord</a>
+      <a href="/verbasignal/">Verbasignal</a>
+      <a href="/skyweave/">Skyweave</a>
+      <a href="/interpres/" aria-current="page">Interpres</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-lamp" href="/?about=interpres#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="product-hero">
+  <div class="wrap">
+    <div class="ph-copy">
+      <p class="pname">Interpres</p>
+      <h1>Every voice heard, every word on the record</h1>
+      <div class="ph-side">
+        <p class="lede">When a witness speaks a different language from the court, justice slows down and the record gets harder to check. Interpres puts a faithful translation on the bench screen as people speak, and keeps the original beside every line.</p>
+        <div class="actions"><a class="btn btn-lamp" href="/?about=interpres#contact">Ask for an Interpres demo</a></div>
+      </div>
+    </div>
+    <div class="demo" aria-label="Animated example: live courtroom translation">
+      <div class="demo-bar"><span>Courtroom 4</span><span class="demo-tail"><span class="sim">Simulation</span></span></div>
+      <div class="ip-body">
+        <div class="ip-meta">
+          <span class="chip" id="ipLang">Source: Portuguese</span>
+          <span class="chip">Target: English (legal)</span>
+          <span class="chip">Speaker: Witness</span>
+          <span class="chip ok">Case glossary loaded</span>
+        </div>
+        <div class="ip-pair">
+          <div class="ip-pane">
+            <div class="vs-label"><span>Source transcript</span><span id="ipSrcState">final</span></div>
+            <div class="ip-text" id="ipSrc">Eu vi o carro às nove e meia, não às dez.</div>
+          </div>
+          <div class="ip-pane">
+            <div class="vs-label"><span>Translation</span><span id="ipTgtState">final · verified terms</span></div>
+            <div class="ip-text" id="ipTgt">I saw the car at <span class="hl">half past nine</span>, <span class="hl">not</span> at ten.</div>
+          </div>
+        </div>
+        <div class="ip-latency"><span>speech → screen</span><div class="bar"><span id="ipBar"></span></div><span id="ipMs">0.0 s</span></div>
+        <div class="ip-audit" id="ipAudit">
+          <b>audit</b> · audio ref · source transcript · translation · timestamps · confidence · model + glossary version
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="head"><h2>Made for a record that will be challenged</h2></div>
+    <ul class="rules">
+        <li><b>Live, with a three-second target</b> Provisional text appears as words are spoken, then settles into final text at each pause.</li>
+        <li><b>Transcribe first, then translate</b> The source-language transcript is kept and checkable on its own, so every translated line traces back to what was actually said.</li>
+        <li><b>Legal register, protected details</b> A refinement pass applies legal terminology and guards the things courts care about most: names, numbers, dates and negation.</li>
+        <li><b>Case memory, strictly walled</b> Later hearings of the same case remember its people, places and terms. Context never overrides the spoken word, and nothing crosses between cases.</li>
+        <li><b>Sovereign and tamper-evident</b> Fully on-premise with no internet dependency, active-active resilience and a signed audit envelope for every session.</li>
+      </ul>
+  </div>
+</section>
+
+<section class="tint" id="field">
+  <div class="wrap split">
+    <div class="head">
+      <div><span class="tag target">Designed</span></div>
+      <h2>For a nationwide court estate</h2>
+      <p>A national judiciary. Sized for dozens of courtrooms in session at once, translating testimony from many languages into the court's language and legal register.</p>
+    </div>
+    <div class="specone">
+        <ul class="spec">
+          <li><span>Latency</span><b>Target: within 3 seconds at the 95th percentile and 4 at the 99th, from end of phrase to bench screen</b></li>
+          <li><span>Pipeline</span><b>Streaming ASR, draft translation, then a constrained legal-refinement pass</b></li>
+          <li><span>Quality</span><b>Per-language scorecards on human-verified test sets, gated canary releases</b></li>
+          <li><span>Record</span><b>Audit envelope per utterance: audio ref, transcript, translation, versions, corrections</b></li>
+          <li><span>Resilience</span><b>Single-site HA or two active-active sites, sessions reconnect on failover</b></li>
+          <li><span>Sovereignty</span><b>Fully on-premise, mTLS, signed session requests, zero internet dependency</b></li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <h2>Concord is the desk these rooms talk on</h2>
+    <div class="actions"><a class="btn btn-lamp" href="/concord/">See Concord</a><a class="btn btn-line" href="/#contact">Talk to us</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="/" aria-label="Aquenta home"><img src="/assets/img/logo-white.webp" alt="Aquenta" width="113" height="24" loading="lazy"></a>
+    <nav aria-label="Footer">
+      <a href="/concord/">Concord</a>
+      <a href="/verbasignal/">Verbasignal</a>
+      <a href="/skyweave/">Skyweave</a>
+      <a href="/interpres/">Interpres</a>
+      <a href="/#evidence">Evidence</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <span>© <span id="year">2026</span> Aquenta</span>
+  </div>
+</footer>
+</body>
+</html>
